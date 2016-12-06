@@ -26,20 +26,15 @@ Also [This Video](https://www.youtube.com/watch?v=MZaf_9IZCrc&t=25s) Demonstrate
 
 </code></pre></code></pre>
 
-<pre><code> func partition(inout list : [Int], low: Int, high : Int) -> Int {
-    let pivot = list[high]
-    var j = low
-    var i = j - 1
-    while j < high {
-        if list[j] <= pivot{
-            i += 1
-            (list[i], list[j]) = (list[j], list[i])
-						}
-        j += 1
+<pre><code> func quikcSort(inout list : [Int] , low : Int , high : Int) {
+    
+    if low < high {
+        let pIndex = partition(&list, low: low, high: high)
+        quikcSort(&list, low: low, high: pIndex-1)
+        quikcSort(&list, low: pIndex + 1, high: high)
     }
-    (list[i+1], list[high]) = (list[high], list[i+1])
-    return i+1
-} </code></pre></code></pre>
+}
+</code></pre></code></pre>
 
 <pre><code> var list = [7,3,15,10,0,8,2,4]
 quikcSort(&list, low: 0, high: list.count-1)
