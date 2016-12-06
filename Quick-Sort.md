@@ -49,3 +49,9 @@ quikcSort(&list2, low: 0, high: list2.count-1)
 
 var list3 = [1,3,9,8,2,7,5]
 quikcSort(&list3, low: 0, high: list3.count-1) </code></pre></code></pre>
+
+
+## Time Complexity
+* Best Case : O( n log n )
+* Average Case : O( n log n )
+* Worst Case : O(n ^ 2)
